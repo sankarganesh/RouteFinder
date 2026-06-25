@@ -1,0 +1,24 @@
+graphhopper:
+  graph.location: graph-cache
+  datareader.file: path/to/your.osm.pbf
+  import.osm.ignored_highways: "service,footway,cycleway,path,track,steps"
+  graph.encoded_values: road_access
+
+  profiles:
+    - name: car
+      weighting: custom
+      turn_costs:
+        vehicle_types: ["motor_vehicle"]
+        u_turn_costs: 40
+      custom_model:
+        speed:
+          - if: "true"
+            limit_to: 50
+        priority:
+          - if: "road_access == DESTINATION"
+            multiply_by: 0.0
+
+  profiles_ch:
+    - profile: car
+  profiles_lm:
+    - profile: car

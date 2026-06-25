@@ -1,0 +1,132 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>in.san.routefinder</groupId>
+  <artifactId>plan</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <graphhopper.version>9.0</graphhopper.version>
+  </properties>
+
+  <dependencies>
+    <!-- GraphHopper GPX artifact from Maven Central -->
+    <!-- <dependency>
+      <groupId>com.graphhopper</groupId>
+      <artifactId>graphhopper-gpx</artifactId>
+      <version>${graphhopper.version}</version>
+    </dependency> -->
+
+  <dependency>
+    <groupId>org.jheaps</groupId>
+    <artifactId>jheaps</artifactId>
+    <version>0.14</version>
+  </dependency>
+
+  <dependency>
+    <groupId>com.graphhopper</groupId>
+    <artifactId>graphhopper-web-bundle</artifactId>
+    <version>9.0</version>
+  </dependency>
+
+  
+
+
+    <!-- Local JARs in lib/ (system scope) -->
+    <!-- <dependency>
+      <groupId>local</groupId>
+      <artifactId>graphhopper-core</artifactId>
+      <version>11.0-local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/lib/graphhopper-core-11.0.jar</systemPath>
+    </dependency>
+
+    <dependency>
+      <groupId>com.graphhopper</groupId>
+      <artifactId>graphhopper-reader-osm</artifactId>
+      <version>3.0-pre3</version>
+    </dependency> --> 
+
+    <dependency>
+      <groupId>com.graphhopper</groupId>
+      <artifactId>graphhopper-core</artifactId>
+      <version>9.0</version>
+    </dependency>
+
+    
+
+    <!-- <dependency>
+      <groupId>com.graphhopper</groupId>
+      <artifactId>graphhopper-reader-osm</artifactId>
+      <version>9.0</version>
+    </dependency> -->
+
+
+    <dependency>
+      <groupId>org.jgrapht</groupId>
+      <artifactId>jgrapht-core</artifactId>
+      <version>1.5.3-local</version>
+    </dependency>
+
+
+   <dependency>
+  <groupId>org.apache.commons</groupId>
+  <artifactId>commons-math3</artifactId>
+  <version>3.6.1</version>
+</dependency>
+
+
+    <!-- If you have other jars in lib, add similar system-scope dependencies -->
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Ensure Java version -->
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <release>17</release>
+        </configuration>
+      </plugin>
+
+      <!-- Exec plugin to run your RouteFinder class from terminal: mvn exec:java -Dexec.mainClass="in.san.routefinder.RouteFinder" -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.0</version>
+        <configuration>
+          <mainClass>in.san.routefinder.RouteFinder</mainClass>
+        </configuration>
+      </plugin> 
+
+      <!-- Optional: include lib/*.jar into the packaged JAR's classpath (assembly or shade can be used if you want a fat jar) -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>3.6.0</version>
+        <configuration>
+          <descriptorRefs>
+            <descriptorRef>jar-with-dependencies</descriptorRef>
+          </descriptorRefs>
+          <appendAssemblyId>false</appendAssemblyId>
+        </configuration>
+        <executions>
+          <execution>
+            <id>make-assembly</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
